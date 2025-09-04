@@ -1,5 +1,9 @@
 from django.urls import path
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+    TokenVerifyView,
+)
 
 
 urlpatterns = [
@@ -12,5 +16,10 @@ urlpatterns = [
         'authentication/token/refresh/',
         TokenRefreshView.as_view(),
         name='token_refresh'
+    ),
+    path(
+        'authentication/token/verify/',
+        TokenVerifyView.as_view(),
+        name='token_verify'
     ),
 ]
