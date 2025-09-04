@@ -1,3 +1,4 @@
+from django.db.models import Avg
 from rest_framework import serializers
 from movies.models import Movie
 
@@ -8,21 +9,14 @@ class MovieModelSerializer(serializers.ModelSerializer):
     class Meta:
         model = Movie
         fields = '__all__'
-    
+
     def get_rate(self, obj):
-        reviews: list = obj.reviews.all()
+        rate = obj.reviews.aggregate(Avg('stars'))['stars__avg']
 
-        if reviews:
-            sum_reviews = 0
-
-            for review in reviews:
-                sum_reviews += review.stars
-            
-            reviews_count = reviews.count()
-            
-            return round(sum_reviews / reviews_count, 1)
-
-        return None
+        if rate:
+            return round(rate, 1)
+        else:
+            return None
 
     def validate_release_date(self, value):
         if value.year < 1900:
