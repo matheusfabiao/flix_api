@@ -1,8 +1,9 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
-from app.permissions import GlobalDefaultPermission
+
 from actors.models import Actor
 from actors.serializers import ActorSerializer
+from app.permissions import GlobalDefaultPermission
 
 
 class ActorCreateListView(generics.ListCreateAPIView):

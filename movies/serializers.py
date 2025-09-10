@@ -1,5 +1,6 @@
 from django.db.models import Avg
 from rest_framework import serializers
+
 from actors.serializers import ActorSerializer
 from genres.serializers import GenreSerializer
 from movies.models import Movie

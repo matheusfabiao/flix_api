@@ -1,9 +1,10 @@
-from django.db.models import Count, Avg
-from rest_framework import generics, response, views, status
+from django.db.models import Avg, Count
+from rest_framework import generics, response, status, views
 from rest_framework.permissions import IsAuthenticated
+
 from app.permissions import GlobalDefaultPermission
 from movies.models import Movie
-from movies.serializers import MovieModelSerializer, MovieListDetailSerializer
+from movies.serializers import MovieListDetailSerializer, MovieModelSerializer
 from reviews.models import Review
 
 
