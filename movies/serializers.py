@@ -42,7 +42,7 @@ class MovieListDetailSerializer(serializers.ModelSerializer):
             "rate",
             "resume",
         ]
-    
+
     def get_rate(self, obj):
         rate = obj.reviews.aggregate(Avg("stars"))["stars__avg"]
 
